@@ -10,4 +10,12 @@ yarn build
 yarn dev
 ```
 
-Preview German with /?lang=de-DE, Spanish with /?lang=es-ES, or an RTL locale with /?lang=ar. The private reporting form stays in browser memory and prints a Spanish-language draft. The menu links to the example message check, the draft, the example community alert and the official channels. Community submissions and sharing are simulated locally in this frontend prototype. Android packaging with Tauri follows review of the web foundation.
+Preview German with /?lang=de-DE, Spanish with /?lang=es-ES, or an RTL locale with /?lang=ar. The private reporting form stays in browser memory and prints a Spanish-language draft. The menu links to the example message check, the draft, the community and the official channels. The standalone preview uses a labeled example for community review. Android packaging with Tauri follows review of the web foundation.
+
+Run the app with the API configured for synthetic data to exercise the actual community flow:
+
+```sh
+SIGNAL_ECHO_DEV_API_ORIGIN=http://127.0.0.1:3100 VITE_SIGNAL_ECHO_COMMUNITY_LIVE=true yarn dev
+```
+
+In the deployed web app, enable `VITE_SIGNAL_ECHO_COMMUNITY_LIVE` at build time and serve `/v1/community` through the same HTTPS origin. Only the separately composed community summary is sent to the API. Reviewed alerts have stable links suitable for sharing.

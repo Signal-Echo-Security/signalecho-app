@@ -19,3 +19,7 @@ SIGNAL_ECHO_DEV_API_ORIGIN=http://127.0.0.1:3100 VITE_SIGNAL_ECHO_COMMUNITY_LIVE
 ```
 
 In the deployed web app, enable `VITE_SIGNAL_ECHO_COMMUNITY_LIVE` at build time and serve `/v1/community` through the same HTTPS origin. Only the separately composed community summary is sent to the API. Reviewed alerts have stable links suitable for sharing.
+
+## License
+
+Signal Echo source code is licensed under [Apache-2.0](./LICENSE). Third-party components and assets retain their applicable terms.

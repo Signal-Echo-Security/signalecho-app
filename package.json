@@ -10,6 +10,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "node --test test/browser.e2e.mjs",
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
@@ -21,8 +24,12 @@
     "@tailwindcss/vite": "4.3.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "jsdom": "31.3.0",
+    "playwright": "1.66.1",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.3.8"
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
   }
 }

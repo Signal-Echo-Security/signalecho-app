@@ -20,6 +20,12 @@ SIGNAL_ECHO_DEV_API_ORIGIN=http://127.0.0.1:3100 VITE_SIGNAL_ECHO_COMMUNITY_LIVE
 
 In the deployed web app, enable `VITE_SIGNAL_ECHO_COMMUNITY_LIVE` at build time and serve `/v1/community` through the same HTTPS origin. Only the separately composed community summary is sent to the API. Reviewed alerts have stable links suitable for sharing.
 
+## Browser checks
+
+Run `yarn test:coverage` for component journeys in preview and connected modes with synthetic responses. The four coverage metrics must reach 100% across all tracked source files. For the built preview, run `yarn build`, `yarn playwright install chromium` and `yarn test:e2e`. The browser test uses loopback only, blocks outgoing requests and checks the print layout and private draft lifetime.
+
+Pull requests run the same checks as protected pushes. Only protected pushes to `develop` upload `lcov.info` in the `sonarqube-lcov` artifact.
+
 ## License
 
 Signal Echo source code is licensed under [Apache-2.0](./LICENSE). Third-party components and assets retain their applicable terms.

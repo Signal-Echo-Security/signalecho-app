@@ -1,9 +1,10 @@
 import type { Locale } from "@signalecho/contracts";
 
-export type PrototypeMessages = Record<"prototype" | "check" | "example" | "reveal" | "advice" | "simulated" | "sample", string>;
+export type PrototypeMessages = Record<"prototype" | "connected" | "check" | "example" | "reveal" | "advice" | "simulated" | "sample", string>;
 export const prototypeCatalogs = {
   "en-GB": {
     "prototype": "Prototype · data stays on this page",
+    "connected": "Prototype · Your draft stays on this device. Warnings you submit go to review.",
     "check": "Check a message",
     "example": "Example message",
     "reveal": "See the example check",
@@ -13,6 +14,7 @@ export const prototypeCatalogs = {
   },
   "en-US": {
     "prototype": "Prototype · data stays on this page",
+    "connected": "Prototype · Your draft stays on this device. Warnings you submit go to review.",
     "check": "Check a message",
     "example": "Example message",
     "reveal": "See the example check",
@@ -22,6 +24,7 @@ export const prototypeCatalogs = {
   },
   "es-ES": {
     "prototype": "Prototipo · los datos se quedan en esta página",
+    "connected": "Prototipo · Tu borrador se queda aquí. Los avisos que envías pasan a revisión.",
     "check": "Comprueba un mensaje",
     "example": "Mensaje de ejemplo",
     "reveal": "Ver la comprobación de ejemplo",
@@ -31,6 +34,7 @@ export const prototypeCatalogs = {
   },
   "ca-ES": {
     "prototype": "Prototip · les dades es queden en aquesta pàgina",
+    "connected": "Prototip · L’esborrany es queda aquí. Els avisos que envies es revisen abans de publicar-los.",
     "check": "Comprova un missatge",
     "example": "Missatge d’exemple",
     "reveal": "Veure la comprovació d’exemple",
@@ -40,6 +44,7 @@ export const prototypeCatalogs = {
   },
   "pt-PT": {
     "prototype": "Protótipo · os dados ficam nesta página",
+    "connected": "Protótipo · O teu rascunho fica neste dispositivo. Os alertas que envias seguem para revisão.",
     "check": "Verifique uma mensagem",
     "example": "Mensagem de exemplo",
     "reveal": "Ver a análise de exemplo",
@@ -49,6 +54,7 @@ export const prototypeCatalogs = {
   },
   "pt-BR": {
     "prototype": "Protótipo · os dados ficam nesta página",
+    "connected": "Protótipo · Seu rascunho fica neste dispositivo. Os alertas que você envia passam por revisão.",
     "check": "Verifique uma mensagem",
     "example": "Mensagem de exemplo",
     "reveal": "Ver a análise de exemplo",
@@ -58,6 +64,7 @@ export const prototypeCatalogs = {
   },
   "it-IT": {
     "prototype": "Prototipo · i dati restano in questa pagina",
+    "connected": "Prototipo · La bozza resta su questo dispositivo. Le segnalazioni che invii vengono esaminate.",
     "check": "Controlla un messaggio",
     "example": "Messaggio di esempio",
     "reveal": "Vedi il controllo di esempio",
@@ -67,6 +74,7 @@ export const prototypeCatalogs = {
   },
   "ru-RU": {
     "prototype": "Прототип · данные остаются на этой странице",
+    "connected": "Прототип · Черновик остаётся на устройстве. Отправленные предупреждения проходят проверку.",
     "check": "Проверьте сообщение",
     "example": "Пример сообщения",
     "reveal": "Посмотреть пример проверки",
@@ -76,6 +84,7 @@ export const prototypeCatalogs = {
   },
   "de-DE": {
     "prototype": "Prototyp · Daten bleiben auf dieser Seite",
+    "connected": "Prototyp · Dein Entwurf bleibt auf diesem Gerät. Eingereichte Warnungen werden geprüft.",
     "check": "Nachricht prüfen",
     "example": "Beispielnachricht",
     "reveal": "Beispielprüfung ansehen",
@@ -85,6 +94,7 @@ export const prototypeCatalogs = {
   },
   "fr-FR": {
     "prototype": "Prototype · les données restent sur cette page",
+    "connected": "Prototype · Votre brouillon reste sur cet appareil. Les alertes envoyées sont vérifiées avant publication.",
     "check": "Vérifiez un message",
     "example": "Exemple de message",
     "reveal": "Voir l’exemple de vérification",
@@ -94,6 +104,7 @@ export const prototypeCatalogs = {
   },
   "uk-UA": {
     "prototype": "Прототип · дані залишаються на цій сторінці",
+    "connected": "Прототип · Чернетка залишається на пристрої. Надіслані попередження проходять перевірку.",
     "check": "Перевірте повідомлення",
     "example": "Приклад повідомлення",
     "reveal": "Переглянути приклад перевірки",
@@ -103,6 +114,7 @@ export const prototypeCatalogs = {
   },
   "et-EE": {
     "prototype": "Prototüüp · andmed jäävad sellele lehele",
+    "connected": "Prototüüp · Mustand jääb sellesse seadmesse. Saadetud hoiatused vaadatakse enne avaldamist üle.",
     "check": "Kontrolli sõnumit",
     "example": "Näidissõnum",
     "reveal": "Vaata kontrolli näidet",
@@ -112,6 +124,7 @@ export const prototypeCatalogs = {
   },
   "pl-PL": {
     "prototype": "Prototyp · dane pozostają na tej stronie",
+    "connected": "Prototyp · Szkic zostaje na tym urządzeniu. Wysłane ostrzeżenia trafiają do weryfikacji.",
     "check": "Sprawdź wiadomość",
     "example": "Przykładowa wiadomość",
     "reveal": "Zobacz przykładowe sprawdzenie",
@@ -121,6 +134,7 @@ export const prototypeCatalogs = {
   },
   "bg-BG": {
     "prototype": "Прототип · данните остават на тази страница",
+    "connected": "Прототип · Черновата остава на устройството. Изпратените предупреждения се преглеждат преди публикуване.",
     "check": "Проверете съобщение",
     "example": "Примерно съобщение",
     "reveal": "Вижте примерната проверка",
@@ -130,6 +144,7 @@ export const prototypeCatalogs = {
   },
   "zh-Hans": {
     "prototype": "原型 · 数据只保留在本页",
+    "connected": "原型 · 草稿保留在此设备上。你提交的提醒会在发布前接受审核。",
     "check": "检查消息",
     "example": "示例消息",
     "reveal": "查看检查示例",
@@ -139,6 +154,7 @@ export const prototypeCatalogs = {
   },
   "hi-IN": {
     "prototype": "प्रोटोटाइप · डेटा इसी पेज पर रहता है",
+    "connected": "प्रोटोटाइप · आपका मसौदा इसी डिवाइस पर रहता है। भेजी गई चेतावनियों की समीक्षा की जाती है।",
     "check": "संदेश की जाँच करें",
     "example": "उदाहरण संदेश",
     "reveal": "जाँच का उदाहरण देखें",
@@ -148,6 +164,7 @@ export const prototypeCatalogs = {
   },
   "ja-JP": {
     "prototype": "プロトタイプ · データはこのページ内に留まります",
+    "connected": "プロトタイプ · 下書きはこの端末に残ります。送信した注意喚起は公開前に確認されます。",
     "check": "メッセージを確認",
     "example": "メッセージの例",
     "reveal": "確認結果の例を見る",
@@ -157,6 +174,7 @@ export const prototypeCatalogs = {
   },
   "he-IL": {
     "prototype": "אב טיפוס · הנתונים נשארים בדף הזה",
+    "connected": "אב טיפוס · הטיוטה נשארת במכשיר הזה. התראות שנשלחות עוברות בדיקה לפני הפרסום.",
     "check": "בדיקת הודעה",
     "example": "הודעה לדוגמה",
     "reveal": "להצגת בדיקה לדוגמה",
@@ -166,6 +184,7 @@ export const prototypeCatalogs = {
   },
   "ur-PK": {
     "prototype": "نمونہ · ڈیٹا اسی صفحے پر رہتا ہے",
+    "connected": "نمونہ · آپ کا مسودہ اسی آلے پر رہتا ہے۔ بھیجی گئی تنبیہات کا اشاعت سے پہلے جائزہ لیا جاتا ہے۔",
     "check": "پیغام چیک کریں",
     "example": "نمونہ پیغام",
     "reveal": "جانچ کی مثال دیکھیں",
@@ -175,6 +194,7 @@ export const prototypeCatalogs = {
   },
   "af-ZA": {
     "prototype": "Prototipe · data bly op hierdie blad",
+    "connected": "Prototipe · Jou konsep bly op hierdie toestel. Waarskuwings wat jy stuur, word eers nagegaan.",
     "check": "Gaan ’n boodskap na",
     "example": "Voorbeeldboodskap",
     "reveal": "Sien die voorbeeld van ’n kontrole",
@@ -184,6 +204,7 @@ export const prototypeCatalogs = {
   },
   "ar": {
     "prototype": "نموذج أولي · تبقى البيانات في هذه الصفحة",
+    "connected": "نموذج أولي · تبقى مسودتك على هذا الجهاز. نراجع التنبيهات التي ترسلها قبل نشرها.",
     "check": "تحقق من رسالة",
     "example": "رسالة نموذجية",
     "reveal": "اطّلع على نموذج التحقق",
@@ -193,6 +214,7 @@ export const prototypeCatalogs = {
   },
   "ko-KR": {
     "prototype": "프로토타입 · 데이터는 이 페이지 안에만 남습니다",
+    "connected": "프로토타입 · 초안은 이 기기에만 남습니다. 제출한 경고는 게시 전에 검토합니다.",
     "check": "메시지 확인",
     "example": "예시 메시지",
     "reveal": "확인 결과 예시 보기",
@@ -202,6 +224,7 @@ export const prototypeCatalogs = {
   },
   "tr-TR": {
     "prototype": "Prototip · veriler bu sayfada kalır",
+    "connected": "Prototip · Taslağınız bu cihazda kalır. Gönderdiğiniz uyarılar yayımlanmadan önce incelenir.",
     "check": "Bir mesajı kontrol edin",
     "example": "Örnek mesaj",
     "reveal": "Örnek kontrolü görün",
@@ -211,6 +234,7 @@ export const prototypeCatalogs = {
   },
   "id-ID": {
     "prototype": "Prototipe · data tetap di halaman ini",
+    "connected": "Prototipe · Draf tetap di perangkat ini. Peringatan yang Anda kirim akan ditinjau sebelum terbit.",
     "check": "Periksa pesan",
     "example": "Contoh pesan",
     "reveal": "Lihat contoh pemeriksaan",
@@ -220,6 +244,7 @@ export const prototypeCatalogs = {
   },
   "vi-VN": {
     "prototype": "Bản thử nghiệm · dữ liệu ở lại trên trang này",
+    "connected": "Bản thử nghiệm · Bản nháp vẫn ở trên thiết bị này. Cảnh báo bạn gửi sẽ được duyệt trước khi đăng.",
     "check": "Kiểm tra tin nhắn",
     "example": "Tin nhắn mẫu",
     "reveal": "Xem ví dụ kiểm tra",

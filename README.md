@@ -18,7 +18,7 @@ Run the app with the API configured for synthetic data to exercise the actual co
 SIGNAL_ECHO_DEV_API_ORIGIN=http://127.0.0.1:3100 VITE_SIGNAL_ECHO_COMMUNITY_LIVE=true yarn dev
 ```
 
-In the deployed web app, enable `VITE_SIGNAL_ECHO_COMMUNITY_LIVE` at build time and serve `/v1/community` through the same HTTPS origin. Only the separately composed community summary is sent to the API. Reviewed alerts have stable links suitable for sharing.
+In the deployed web app, set `VITE_SIGNAL_ECHO_COMMUNITY_LIVE=true` at build time and serve `/v1/community` through the same HTTPS origin. The privacy notice follows this setting. The private draft stays in the browser. Sending a community warning submits its category, summary and a random identifier for retries without session credentials. Reviewed alerts have stable links suitable for sharing.
 
 ## Browser checks
 

@@ -105,6 +105,46 @@ test("standalone mode keeps the report and preview submission on the device", as
   expect(fetch).not.toHaveBeenCalled();
 });
 
+test.each([false, true])("the privacy notice follows language and submission mode (live=%s)", async (live) => {
+  const fetch = vi.fn(async () => Response.json([]));
+  await render({ live, path: "/?lang=es-ES", fetch });
+  const notice = () => get(".prototype-note").textContent;
+  expect(notice()).toBe(live
+    ? "Prototipo · Tu borrador se queda aquí. Los avisos que envías pasan a revisión."
+    : "Prototipo · los datos se quedan en esta página");
+  const { prototypeCatalogs } = await import("../src/prototype-catalogs");
+  for (const { value } of locale().options) {
+    await change(locale(), value);
+    const messages = prototypeCatalogs[value];
+    expect(messages.connected.trim()).not.toBe("");
+    expect(messages.connected).not.toBe(messages.prototype);
+    expect(notice()).toBe(live ? messages.connected : messages.prototype);
+  }
+  if (!live) expect(fetch).not.toHaveBeenCalled();
+});
+
+test("a lost acknowledgement keeps the private draft out of both submission attempts", async () => {
+  const fetch = vi.fn().mockResolvedValueOnce(Response.json([]))
+    .mockRejectedValueOnce(new TypeError("Lost acknowledgement"))
+    .mockResolvedValueOnce(new Response(null, { status: 202 }));
+  await render({ live: true, fetch });
+  const draft = get('[aria-labelledby="private-report"] textarea');
+  const form = get(panel + " form");
+  const text = form.querySelector("textarea");
+  await change(draft, "Private draft for printing");
+  await change(text, summary);
+  await submit(form);
+  expect(text.value).toBe(summary);
+  await submit(form);
+  expect(fetch).toHaveBeenCalledTimes(3);
+  const [, [, first], [, retry]] = fetch.mock.calls;
+  expect(JSON.parse(first.body)).toEqual({ id: expect.any(String), kind: "bank", summary });
+  expect(retry.body).toBe(first.body);
+  expect([first.credentials, retry.credentials]).toEqual(["omit", "omit"]);
+  expect(text.value).toBe("");
+  expect(draft.value).toBe("Private draft for printing");
+});
+
 test("only reviewed alerts are shared, retries reuse the submission ID and omit cookies", async () => {
   const scroll = vi.fn();
   const previous = HTMLElement.prototype.scrollIntoView;

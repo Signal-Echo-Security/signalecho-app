@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { locales, resolveLocale } from "@signalecho/contracts";
 import { catalogs } from "./catalogs";
-import { Community } from "./community";
+import { Community, communityLive } from "./community";
 import { navigationCatalogs } from "./navigation-catalogs";
 import { PrivateReport } from "./report";
 import { prototypeCatalogs, spanishExample } from "./prototype-catalogs";
@@ -88,7 +88,7 @@ function App() {
       <main className="site-shell" id="top">
         <section className="hero screen" aria-labelledby="headline">
           <div className="hero-copy">
-            <p className="prototype-note">{prototype.prototype}</p>
+            <p className="prototype-note">{communityLive ? prototype.connected : prototype.prototype}</p>
             <h1 id="headline">{headline}</h1>
             <p className="hero-intro">{copy.intro}</p>
             <div className="hero-actions flex flex-wrap gap-3">

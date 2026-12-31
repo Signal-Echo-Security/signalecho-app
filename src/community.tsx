@@ -5,7 +5,7 @@ import type { PrototypeMessages } from "./prototype-catalogs";
 import type { ReportMessages } from "./report-catalogs";
 
 const sampleId = "example-delivery-alert";
-const communityLive = import.meta.env.VITE_SIGNAL_ECHO_COMMUNITY_LIVE === "true";
+export const communityLive = import.meta.env.VITE_SIGNAL_ECHO_COMMUNITY_LIVE === "true";
 
 function alertLink(locale: Locale, id: string): string {
   const url = new URL(window.location.pathname, window.location.origin);
